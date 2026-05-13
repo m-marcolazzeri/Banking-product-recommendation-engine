@@ -1,0 +1,881 @@
+[
+  {
+    "antecedent": [
+      "Rischi Finanziari e Tutela",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Veicoli",
+    "support": 0.00525,
+    "confidence": 0.0664,
+    "lift": 3.4959
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Titoli",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.03382,
+    "confidence": 0.2611,
+    "lift": 2.9457
+  },
+  {
+    "antecedent": [
+      "Veicoli",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.00525,
+    "confidence": 0.7651,
+    "lift": 2.6247
+  },
+  {
+    "antecedent": [
+      "Titoli",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.03383,
+    "confidence": 0.2324,
+    "lift": 2.6222
+  },
+  {
+    "antecedent": [
+      "Titoli",
+      "Veicoli"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.00678,
+    "confidence": 0.7607,
+    "lift": 2.6096
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Titoli",
+      "Veicoli"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.00626,
+    "confidence": 0.7563,
+    "lift": 2.5943
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Conto Deposito",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Titoli",
+    "support": 0.03382,
+    "confidence": 0.8745,
+    "lift": 2.5885
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Titoli",
+    "support": 0.03383,
+    "confidence": 0.8742,
+    "lift": 2.5876
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Titoli"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.06876,
+    "confidence": 0.2234,
+    "lift": 2.5209
+  },
+  {
+    "antecedent": [
+      "Titoli",
+      "Rischi Finanziari e Tutela",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.00674,
+    "confidence": 0.2203,
+    "lift": 2.4851
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Rischi Finanziari e Tutela",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Titoli",
+    "support": 0.00674,
+    "confidence": 0.8354,
+    "lift": 2.4726
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Titoli",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.01017,
+    "confidence": 0.2141,
+    "lift": 2.4156
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Veicoli"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.01182,
+    "confidence": 0.7028,
+    "lift": 2.4109
+  },
+  {
+    "antecedent": [
+      "Veicoli",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.00525,
+    "confidence": 0.3973,
+    "lift": 2.3878
+  },
+  {
+    "antecedent": [
+      "Veicoli"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.01321,
+    "confidence": 0.6953,
+    "lift": 2.3851
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Conto Deposito",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Titoli",
+    "support": 0.01017,
+    "confidence": 0.7886,
+    "lift": 2.3342
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Titoli",
+    "support": 0.01017,
+    "confidence": 0.7883,
+    "lift": 2.3333
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Conto Deposito"
+    ],
+    "consequent": "Titoli",
+    "support": 0.06876,
+    "confidence": 0.7781,
+    "lift": 2.3029
+  },
+  {
+    "antecedent": [
+      "Conto Deposito"
+    ],
+    "consequent": "Titoli",
+    "support": 0.06879,
+    "confidence": 0.7761,
+    "lift": 2.2973
+  },
+  {
+    "antecedent": [
+      "Titoli"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.06879,
+    "confidence": 0.2036,
+    "lift": 2.2973
+  },
+  {
+    "antecedent": [
+      "Titoli",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.01017,
+    "confidence": 0.2019,
+    "lift": 2.2785
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Titoli",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.00674,
+    "confidence": 0.6625,
+    "lift": 2.2727
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Veicoli"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.00631,
+    "confidence": 0.3751,
+    "lift": 2.2542
+  },
+  {
+    "antecedent": [
+      "Veicoli"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.00686,
+    "confidence": 0.361,
+    "lift": 2.1698
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Conto Deposito",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.00807,
+    "confidence": 0.6254,
+    "lift": 2.1455
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.00807,
+    "confidence": 0.6252,
+    "lift": 2.1447
+  },
+  {
+    "antecedent": [
+      "Titoli",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.0306,
+    "confidence": 0.6074,
+    "lift": 2.0838
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Titoli",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.02863,
+    "confidence": 0.6024,
+    "lift": 2.0667
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.03867,
+    "confidence": 0.157,
+    "lift": 1.7714
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.06981,
+    "confidence": 0.2834,
+    "lift": 1.7035
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Conto Deposito",
+      "Titoli"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.03382,
+    "confidence": 0.4918,
+    "lift": 1.6872
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Titoli"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.03383,
+    "confidence": 0.4917,
+    "lift": 1.6868
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.06981,
+    "confidence": 0.4811,
+    "lift": 1.6503
+  },
+  {
+    "antecedent": [
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.07901,
+    "confidence": 0.4749,
+    "lift": 1.629
+  },
+  {
+    "antecedent": [
+      "Salute e Previdenza"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.07901,
+    "confidence": 0.2711,
+    "lift": 1.629
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Veicoli",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Titoli",
+    "support": 0.00626,
+    "confidence": 0.5293,
+    "lift": 1.5667
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Titoli",
+    "support": 0.12952,
+    "confidence": 0.5259,
+    "lift": 1.5566
+  },
+  {
+    "antecedent": [
+      "Veicoli",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Titoli",
+    "support": 0.00678,
+    "confidence": 0.5136,
+    "lift": 1.5201
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Conto Deposito"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.03867,
+    "confidence": 0.4376,
+    "lift": 1.501
+  },
+  {
+    "antecedent": [
+      "Conto Deposito"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.03869,
+    "confidence": 0.4365,
+    "lift": 1.4976
+  },
+  {
+    "antecedent": [
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.03869,
+    "confidence": 0.1327,
+    "lift": 1.4976
+  },
+  {
+    "antecedent": [
+      "Titoli"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.14554,
+    "confidence": 0.4308,
+    "lift": 1.4778
+  },
+  {
+    "antecedent": [
+      "Salute e Previdenza"
+    ],
+    "consequent": "Titoli",
+    "support": 0.14554,
+    "confidence": 0.4993,
+    "lift": 1.4778
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Veicoli"
+    ],
+    "consequent": "Titoli",
+    "support": 0.00827,
+    "confidence": 0.4919,
+    "lift": 1.4559
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Titoli"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.12952,
+    "confidence": 0.4209,
+    "lift": 1.4438
+  },
+  {
+    "antecedent": [
+      "Veicoli"
+    ],
+    "consequent": "Titoli",
+    "support": 0.00892,
+    "confidence": 0.4694,
+    "lift": 1.3893
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Titoli",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.02863,
+    "confidence": 0.221,
+    "lift": 1.3285
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Rischi Finanziari e Tutela",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.00807,
+    "confidence": 0.1156,
+    "lift": 1.3041
+  },
+  {
+    "antecedent": [
+      "Titoli",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.0306,
+    "confidence": 0.2103,
+    "lift": 1.2638
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Conto Deposito",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.00807,
+    "confidence": 0.2087,
+    "lift": 1.2541
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.00807,
+    "confidence": 0.2085,
+    "lift": 1.2534
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Rischi Finanziari e Tutela",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Titoli",
+    "support": 0.02863,
+    "confidence": 0.4101,
+    "lift": 1.2139
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Titoli",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.01017,
+    "confidence": 1.0,
+    "lift": 1.2126
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Rischi Finanziari e Tutela",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.00807,
+    "confidence": 1.0,
+    "lift": 1.2126
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Titoli",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.03382,
+    "confidence": 0.9997,
+    "lift": 1.2123
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.0129,
+    "confidence": 0.9996,
+    "lift": 1.2122
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Titoli"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.06876,
+    "confidence": 0.9995,
+    "lift": 1.212
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.03867,
+    "confidence": 0.9994,
+    "lift": 1.2119
+  },
+  {
+    "antecedent": [
+      "Conto Corrente"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.08837,
+    "confidence": 0.1072,
+    "lift": 1.2091
+  },
+  {
+    "antecedent": [
+      "Conto Deposito"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.08837,
+    "confidence": 0.9971,
+    "lift": 1.2091
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Titoli",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.00674,
+    "confidence": 0.1993,
+    "lift": 1.1977
+  },
+  {
+    "antecedent": [
+      "Rischi Finanziari e Tutela",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.00807,
+    "confidence": 0.1021,
+    "lift": 1.1522
+  },
+  {
+    "antecedent": [
+      "Rischi Finanziari e Tutela",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Titoli",
+    "support": 0.0306,
+    "confidence": 0.3873,
+    "lift": 1.1464
+  },
+  {
+    "antecedent": [
+      "Titoli",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.04752,
+    "confidence": 0.9432,
+    "lift": 1.1438
+  },
+  {
+    "antecedent": [
+      "Titoli",
+      "Rischi Finanziari e Tutela",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.02863,
+    "confidence": 0.9355,
+    "lift": 1.1344
+  },
+  {
+    "antecedent": [
+      "Titoli",
+      "Veicoli"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.00827,
+    "confidence": 0.9276,
+    "lift": 1.1249
+  },
+  {
+    "antecedent": [
+      "Titoli",
+      "Veicoli",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.00626,
+    "confidence": 0.9222,
+    "lift": 1.1183
+  },
+  {
+    "antecedent": [
+      "Veicoli",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.00631,
+    "confidence": 0.9196,
+    "lift": 1.1152
+  },
+  {
+    "antecedent": [
+      "Conto Corrente"
+    ],
+    "consequent": "Titoli",
+    "support": 0.30774,
+    "confidence": 0.3732,
+    "lift": 1.1045
+  },
+  {
+    "antecedent": [
+      "Titoli"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.30774,
+    "confidence": 0.9109,
+    "lift": 1.1045
+  },
+  {
+    "antecedent": [
+      "Veicoli",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.01182,
+    "confidence": 0.8948,
+    "lift": 1.085
+  },
+  {
+    "antecedent": [
+      "Titoli",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.12952,
+    "confidence": 0.8899,
+    "lift": 1.0791
+  },
+  {
+    "antecedent": [
+      "Veicoli"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.01682,
+    "confidence": 0.8852,
+    "lift": 1.0734
+  },
+  {
+    "antecedent": [
+      "Rischi Finanziari e Tutela",
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.06981,
+    "confidence": 0.8835,
+    "lift": 1.0714
+  },
+  {
+    "antecedent": [
+      "Conto Corrente"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.14511,
+    "confidence": 0.176,
+    "lift": 1.0575
+  },
+  {
+    "antecedent": [
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.14511,
+    "confidence": 0.8721,
+    "lift": 1.0575
+  },
+  {
+    "antecedent": [
+      "Conto Corrente"
+    ],
+    "consequent": "Salute e Previdenza",
+    "support": 0.24629,
+    "confidence": 0.2987,
+    "lift": 1.0245
+  },
+  {
+    "antecedent": [
+      "Salute e Previdenza"
+    ],
+    "consequent": "Conto Corrente",
+    "support": 0.24629,
+    "confidence": 0.8449,
+    "lift": 1.0245
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.0129,
+    "confidence": 0.0889,
+    "lift": 1.0032
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Titoli",
+    "support": 0.04752,
+    "confidence": 0.3275,
+    "lift": 0.9694
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Titoli"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.04752,
+    "confidence": 0.1544,
+    "lift": 0.9281
+  },
+  {
+    "antecedent": [
+      "Titoli"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.05038,
+    "confidence": 0.1491,
+    "lift": 0.8963
+  },
+  {
+    "antecedent": [
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Titoli",
+    "support": 0.05038,
+    "confidence": 0.3028,
+    "lift": 0.8963
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Conto Deposito",
+      "Titoli"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.01017,
+    "confidence": 0.148,
+    "lift": 0.8893
+  },
+  {
+    "antecedent": [
+      "Conto Deposito",
+      "Titoli"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.01017,
+    "confidence": 0.1479,
+    "lift": 0.8889
+  },
+  {
+    "antecedent": [
+      "Conto Corrente",
+      "Conto Deposito"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.0129,
+    "confidence": 0.146,
+    "lift": 0.8774
+  },
+  {
+    "antecedent": [
+      "Conto Deposito"
+    ],
+    "consequent": "Rischi Finanziari e Tutela",
+    "support": 0.01291,
+    "confidence": 0.1456,
+    "lift": 0.8752
+  },
+  {
+    "antecedent": [
+      "Rischi Finanziari e Tutela"
+    ],
+    "consequent": "Conto Deposito",
+    "support": 0.01291,
+    "confidence": 0.0776,
+    "lift": 0.8752
+  }
+]

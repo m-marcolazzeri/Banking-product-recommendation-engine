@@ -1,0 +1,8 @@
+Prodotto,Adozione_%,AUC,AP,N_features
+Conto Corrente,82.47,0.9174,0.9812,122
+Conto Deposito,8.86,0.9646,0.6635,122
+Titoli,33.79,0.8765,0.8139,122
+Veicoli,1.9,0.8226,0.0812,121
+Rischi Finanziari e Tutela,16.64,0.8218,0.5303,121
+Salute e Previdenza,29.15,0.8274,0.6565,121
+Assicurazioni,38.31,0.8199,0.7267,119

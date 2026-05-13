@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YourMoney — Recommendation Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy-deep: #06102a; --navy-surface: #0f2550;
+    --navy-border: rgba(255,255,255,0.07);
+    --cyan: #00d4ff; --cyan-dim: rgba(0,212,255,0.15);
+    --oni-teal: #2bbfd6; --oni-red: #e84444;
+    --gold: #f0b429;
+    --white: #ffffff; --white-muted: rgba(255,255,255,0.55);
+    --font-head: 'Sora', sans-serif; --font-body: 'Outfit', sans-serif; --font-mono: 'DM Mono', monospace;
+    --radius: 12px; --radius-sm: 8px;
+    --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  html { font-size: 15px; }
+  body { font-family: var(--font-body); background: var(--navy-deep); color: var(--white); min-height: 100vh; overflow-x: hidden; position: relative; }
+  body::before { content:''; position:fixed; inset:0; background-image: linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px), linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px); background-size:48px 48px; pointer-events:none; z-index:0; }
+  body::after { content:''; position:fixed; top:-200px; right:-200px; width:700px; height:700px; background:radial-gradient(circle,rgba(0,212,255,0.04) 0%,transparent 70%); pointer-events:none; z-index:0; }
+
+  /* ——— HEADER ——— */
+  header { position:relative; z-index:10; display:flex; align-items:center; justify-content:space-between; padding:16px 36px; border-bottom:1px solid var(--navy-border); background:rgba(6,16,42,0.97); backdrop-filter:blur(20px); }
+  .header-left { display:flex; align-items:center; gap:20px; }
+  .oni-logo { display:flex; align-items:center; gap:0; flex-shrink:0; }
+  .header-divider { width:1px; height:36px; background:var(--navy-border); }
+  .header-subtitle { font-size:12px; color:var(--white-muted); letter-spacing:0.5px; text-transform:uppercase; }
+  .header-badge { display:flex; align-items:center; gap:7px; padding:6px 14px; border-radius:99px; background:var(--cyan-dim); border:1px solid rgba(0,212,255,0.25); font-size:11px; font-family:var(--font-mono); color:var(--cyan); }
+  .badge-dot { width:6px; height:6px; border-radius:50%; background:var(--cyan); animation:pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+
+  /* ——— LAYOUT ——— */
+  .main { position:relative; z-index:1; display:grid; grid-template-columns:430px 1fr; min-height:calc(100vh - 69px); }
+
+  /* ——— LEFT PANEL ——— */
+  .panel-left { border-right:1px solid var(--navy-border); background:rgba(11,24,52,0.6); display:flex; flex-direction:column; overflow-y:auto; max-height:calc(100vh - 69px); scrollbar-width:thin; scrollbar-color:var(--navy-surface) transparent; }
+  .panel-left::-webkit-scrollbar { width:4px; } .panel-left::-webkit-scrollbar-thumb { background:var(--navy-surface); border-radius:99px; }
+  .form-header { padding:28px 28px 20px; border-bottom:1px solid var(--navy-border); }
+  .form-header h2 { font-family:var(--font-head); font-size:17px; font-weight:600; margin-bottom:4px; }
+  .form-header p { font-size:12px; color:var(--white-muted); font-weight:300; }
+  .form-body { padding:20px 28px 28px; display:flex; flex-direction:column; gap:4px; }
+
+  .section-label { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--cyan); font-family:var(--font-mono); padding:14px 0 6px; border-top:1px solid var(--navy-border); margin-top:8px; }
+  .section-label:first-child { border-top:none; margin-top:0; padding-top:0; }
+
+  .field { display:flex; flex-direction:column; gap:5px; padding:4px 0; }
+  .field label { font-size:11px; color:var(--white-muted); letter-spacing:0.3px; }
+  .field-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+  .field input[type="number"], .field select {
+    background:rgba(255,255,255,0.04); border:1px solid var(--navy-border); color:var(--white);
+    border-radius:var(--radius-sm); padding:9px 13px; font-family:var(--font-body); font-size:13px;
+    outline:none; transition:var(--transition); width:100%; appearance:none; -webkit-appearance:none;
+  }
+  .field input[type="number"]:hover, .field select:hover { border-color:rgba(0,212,255,0.3); background:rgba(0,212,255,0.05); }
+  .field input[type="number"]:focus, .field select:focus { border-color:var(--cyan); background:rgba(0,212,255,0.08); box-shadow:0 0 0 3px rgba(0,212,255,0.12); }
+  .field input[type="number"]::placeholder { color:rgba(255,255,255,0.2); }
+  .field select option { background:#0c1e3e; color:var(--white); }
+  .select-wrap { position:relative; }
+  .select-wrap::after { content:''; position:absolute; right:12px; top:50%; transform:translateY(-50%); width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-top:5px solid rgba(255,255,255,0.35); pointer-events:none; }
+
+  /* Preset client select highlight */
+  #id_cliente_select { border-color:rgba(0,212,255,0.2); background:rgba(0,212,255,0.04); }
+
+  .radio-group { display:flex; gap:8px; }
+  .radio-btn { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:8px 12px; background:rgba(255,255,255,0.04); border:1px solid var(--navy-border); border-radius:var(--radius-sm); cursor:pointer; font-size:13px; color:var(--white-muted); transition:var(--transition); user-select:none; }
+  .radio-btn:hover { border-color:rgba(0,212,255,0.3); color:var(--white); }
+  .radio-btn.active { background:var(--cyan-dim); border-color:rgba(0,212,255,0.5); color:var(--cyan); font-weight:500; }
+  .radio-circle { width:14px; height:14px; border-radius:50%; border:1.5px solid currentColor; display:flex; align-items:center; justify-content:center; }
+  .radio-circle::after { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:0; transition:opacity 0.2s; }
+  .radio-btn.active .radio-circle::after { opacity:1; }
+
+  .btn-analyze { margin-top:20px; width:100%; padding:14px; background:linear-gradient(135deg,#0087c8 0%,#00c4f0 100%); border:none; border-radius:var(--radius); color:var(--white); font-family:var(--font-head); font-size:14px; font-weight:600; cursor:pointer; position:relative; overflow:hidden; transition:var(--transition); }
+  .btn-analyze::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,0.15) 0%,transparent 100%); opacity:0; transition:opacity 0.3s; }
+  .btn-analyze:hover { transform:translateY(-1px); box-shadow:0 8px 30px rgba(0,196,240,0.35); }
+  .btn-analyze:hover::before { opacity:1; }
+  .btn-analyze:active { transform:translateY(0); }
+  .btn-analyze.loading { pointer-events:none; opacity:0.8; }
+  .btn-content { display:flex; align-items:center; justify-content:center; gap:8px; }
+  .btn-icon { transition:transform 0.3s; }
+  .btn-analyze:hover .btn-icon { transform:translateX(3px); }
+  .btn-clear { margin-top:8px; width:100%; padding:10px; background:transparent; border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius); color:var(--white-muted); font-family:var(--font-body); font-size:13px; cursor:pointer; transition:var(--transition); }
+  .btn-clear:hover { border-color:rgba(232,68,68,0.4); color:#e84444; background:rgba(232,68,68,0.06); }
+
+  /* ——— RIGHT PANEL ——— */
+  .panel-right { padding:36px 40px; display:flex; flex-direction:column; overflow-y:auto; max-height:calc(100vh - 69px); scrollbar-width:thin; scrollbar-color:var(--navy-surface) transparent; }
+  .panel-right::-webkit-scrollbar { width:4px; } .panel-right::-webkit-scrollbar-thumb { background:var(--navy-surface); border-radius:99px; }
+  .output-header { margin-bottom:32px; }
+  .output-header h2 { font-family:var(--font-head); font-size:22px; font-weight:700; letter-spacing:-0.5px; margin-bottom:6px; }
+  .output-header h2 span { color:var(--cyan); }
+  .output-header p { font-size:13px; color:var(--white-muted); }
+
+  .empty-state { display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; gap:16px; padding:60px 20px; text-align:center; animation:fadeIn 0.5s ease; }
+  .empty-icon { width:72px; height:72px; border-radius:50%; background:rgba(255,255,255,0.04); border:1px solid var(--navy-border); display:flex; align-items:center; justify-content:center; font-size:28px; }
+  .empty-state h3 { font-family:var(--font-head); font-size:16px; font-weight:500; color:var(--white-muted); }
+  .empty-state p { font-size:13px; color:rgba(255,255,255,0.3); max-width:280px; line-height:1.6; }
+
+  .customer-summary { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:28px; animation:slideUp 0.5s ease; }
+  .summary-card { padding:14px 16px; background:rgba(255,255,255,0.04); border:1px solid var(--navy-border); border-radius:var(--radius-sm); }
+  .summary-card .lbl { font-size:10px; color:var(--white-muted); letter-spacing:0.5px; text-transform:uppercase; margin-bottom:4px; }
+  .summary-card .val { font-family:var(--font-head); font-size:15px; font-weight:600; }
+
+  .products-section-title { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--white-muted); font-family:var(--font-mono); margin-bottom:16px; }
+  .products-list { display:flex; flex-direction:column; gap:14px; }
+
+  .product-card { position:relative; overflow:hidden; padding:22px 24px; background:rgba(255,255,255,0.03); border:1px solid var(--navy-border); border-radius:var(--radius); transition:var(--transition); animation:slideUp 0.5s ease both; }
+  .product-card:hover { background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.12); transform:translateX(3px); }
+  .product-card.rank-1 { border-color:rgba(0,212,255,0.25); background:rgba(0,212,255,0.04); }
+  .product-card.rank-1::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--cyan); border-radius:99px 0 0 99px; }
+
+  .product-card-inner { display:flex; align-items:center; gap:18px; }
+  .rank-badge { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:12px; font-weight:500; flex-shrink:0; }
+  .rank-1 .rank-badge { background:rgba(0,212,255,0.12); color:var(--cyan); border:1px solid rgba(0,212,255,0.25); }
+  .rank-2 .rank-badge { background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.7); border:1px solid var(--navy-border); }
+  .rank-3 .rank-badge { background:rgba(255,255,255,0.04); color:rgba(255,255,255,0.5); border:1px solid var(--navy-border); }
+  .rank-4 .rank-badge { background:rgba(255,255,255,0.03); color:rgba(255,255,255,0.35); border:1px solid var(--navy-border); }
+
+  .product-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+  .icon-cc  { background:rgba(43,191,214,0.12); }
+  .icon-cd  { background:rgba(34,211,160,0.10); }
+  .icon-tit { background:rgba(240,180,41,0.10); }
+  .icon-ass { background:rgba(232,68,68,0.10); }
+
+  .product-main { flex:1; min-width:0; }
+  .product-name { font-family:var(--font-head); font-size:15px; font-weight:600; margin-bottom:5px; }
+  .product-meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .product-desc { font-size:12px; color:var(--white-muted); line-height:1.5; }
+
+  .cluster-pill { display:inline-flex; align-items:center; padding:2px 9px; border-radius:99px; font-size:10px; font-family:var(--font-mono); background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); color:rgba(255,255,255,0.45); letter-spacing:0.3px; white-space:nowrap; flex-shrink:0; }
+  .cluster-pill.top { background:rgba(0,212,255,0.08); border-color:rgba(0,212,255,0.2); color:var(--cyan); }
+
+  .product-probability { text-align:right; flex-shrink:0; }
+  .prob-value { font-family:var(--font-mono); font-size:26px; font-weight:500; line-height:1; }
+  .prob-label { font-size:10px; color:var(--white-muted); text-align:right; margin-top:2px; letter-spacing:0.5px; }
+
+  .progress-track { height:4px; border-radius:99px; background:rgba(255,255,255,0.07); margin-top:14px; overflow:hidden; }
+  .progress-fill { height:100%; border-radius:99px; transition:width 1.2s cubic-bezier(0.4,0,0.2,1); width:0; }
+
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes slideUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+  .spinner { width:16px; height:16px; border-radius:50%; border:2px solid rgba(255,255,255,0.3); border-top-color:var(--white); animation:spin 0.8s linear infinite; }
+  @keyframes spin { to{transform:rotate(360deg)} }
+
+  @media(max-width:900px){ .main{grid-template-columns:1fr;} .panel-left{max-height:none;border-right:none;border-bottom:1px solid var(--navy-border);} .panel-right{max-height:none;} .customer-summary{grid-template-columns:repeat(2,1fr);} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <!-- YourMoney Logo SVG -->
+    <div class="oni-logo">
+      <svg viewBox="0 0 200 72" width="148" height="54" xmlns="http://www.w3.org/2000/svg">
+        <!-- Large teal circle (bottom-left) -->
+        <circle cx="34" cy="46" r="20" fill="#2bbfd6"/>
+        <!-- Small teal circle (top-left) -->
+        <circle cx="20" cy="20" r="11" fill="#2bbfd6"/>
+        <!-- Dots on large teal circle -->
+        <circle cx="27" cy="41" r="3.2" fill="white" opacity="0.95"/>
+        <circle cx="41" cy="41" r="3.2" fill="white" opacity="0.95"/>
+        <circle cx="34" cy="52" r="3.2" fill="white" opacity="0.95"/>
+        <!-- Dots on small teal circle -->
+        <circle cx="16" cy="18" r="2" fill="white" opacity="0.9"/>
+        <circle cx="24" cy="18" r="2" fill="white" opacity="0.9"/>
+        <!-- Large red circle (center-right) -->
+        <circle cx="62" cy="34" r="16" fill="#e84444"/>
+        <!-- Small red circle (bottom-right of red) -->
+        <circle cx="78" cy="50" r="10" fill="#e84444"/>
+        <!-- Dots on red circle -->
+        <circle cx="56" cy="30" r="2.6" fill="white" opacity="0.95"/>
+        <circle cx="68" cy="30" r="2.6" fill="white" opacity="0.95"/>
+        <circle cx="62" cy="40" r="2.6" fill="white" opacity="0.95"/>
+        <!-- YourMoney text -->
+        <text x="100" y="50" font-family="'Sora', Arial Black, sans-serif" font-weight="700" font-size="34" fill="white" letter-spacing="-0.5">YMB</text>
+      </svg>
+    </div>
+    <div class="header-divider"></div>
+    <div class="header-subtitle">Recommendation Engine · Module 1</div>
+  </div>
+  <div class="header-badge"><div class="badge-dot"></div>Model v1.0 · Active</div>
+</header>
+
+<div class="main">
+
+  <!-- ======= LEFT PANEL ======= -->
+  <div class="panel-left">
+    <div class="form-header">
+      <h2>Profilo Cliente</h2>
+      <p>Inserisci i dati demografici per generare le raccomandazioni</p>
+    </div>
+    <div class="form-body">
+
+      <!-- IDENTIFICATIVO -->
+      <div class="section-label">Identificativo</div>
+      <div class="field">
+        <label>Carica profilo di esempio <span style="color:rgba(255,255,255,0.3);font-size:10px;font-style:italic;">(solo demo)</span></label>
+        <div class="select-wrap">
+          <select id="id_cliente_select" onchange="loadPreset(this.value)">
+            <option value="">Inserisci manualmente oppure scegli un esempio →</option>
+            <option value="342974">342974</option>
+            <option value="263993">263993</option>
+            <option value="112266">112266</option>
+            <option value="36920">36920</option>
+            <option value="144881">144881</option>
+            <option value="241974">241974</option>
+            <option value="522556">522556</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ANAGRAFICA -->
+      <div class="section-label">Anagrafica</div>
+      <div class="field"><label>Età</label><input type="number" id="eta" placeholder="es. 42" min="18" max="110"></div>
+      <div class="field">
+        <label>Genere</label>
+        <div class="radio-group">
+          <div class="radio-btn" data-field="genere" data-val="M" onclick="selectRadio(this)"><span class="radio-circle"></span> Maschio</div>
+          <div class="radio-btn" data-field="genere" data-val="F" onclick="selectRadio(this)"><span class="radio-circle"></span> Femmina</div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Area di Nascita</label>
+          <div class="select-wrap"><select id="area_nascita">
+            <option value="">Seleziona</option><option>Nord</option><option>Centro</option><option>Sud</option>
+          </select></div>
+        </div>
+        <div class="field"><label>Area di Residenza</label>
+          <div class="select-wrap"><select id="area_residenza">
+            <option value="">Seleziona</option><option>Nord</option><option>Centro</option><option>Sud</option>
+          </select></div>
+        </div>
+      </div>
+      <div class="field"><label>Stato Civile</label>
+        <div class="select-wrap"><select id="stato_civile">
+          <option value="">Seleziona</option>
+          <option>Coniugato comunione beni</option><option>Coniugato separazione beni</option><option>Coniugato_a</option>
+          <option>Non coniugato_a</option><option>Divorziato_a</option><option>Separato_a</option><option>Vedovo_a</option>
+          <option>Cessata</option><option>defunto/a</option><option>irreperibile</option>
+        </select></div>
+      </div>
+
+      <!-- OCCUPAZIONE & REDDITO -->
+      <div class="section-label">Occupazione & Reddito</div>
+      <div class="field"><label>Professione</label>
+        <div class="select-wrap"><select id="professione">
+          <option value="">Seleziona professione</option>
+          <option>AGENTI ASSICURAZIONE</option><option>AGENTI RAPPRESENTANTI DI COMMERCIO</option>
+          <option>ALTRO LAV. IN PROPRIO</option><option>AMBULANTI</option>
+          <option>ARTIGIANO (BARBIERE, SARTO …)</option><option>ARTISTI SPORTIVI PROFESSIONISTI</option>
+          <option>AUTISTI</option><option>AUTOTRASPORTATORE (PROPRIETARIO DITTA TRASPORTI)</option>
+          <option>AVVOCATI NOTAI MEDICI INGEGNERI ARCHITETTI</option><option>CASALINGHE</option>
+          <option>COLDIRETTI E SIMILI</option><option>COLLABORATRICE DOMESTICA</option>
+          <option>COMMERCIALISTI</option><option>COMMERCIANTE PUBBLICO ESERCENTE</option>
+          <option>CONSULENTI AZIENDALI</option><option>DIRIGENTI FUNZIONARI SUPERIORI</option>
+          <option>DISOCCUP. STUDENTI MILIT. DI LEVA LAVORISALTUARI</option>
+          <option>DOCENTI UNIVERSITARI MAGISTRATI</option>
+          <option>GEOMETRI RAGIONIERI PERITI CONSULENTI FINANZIARI</option>
+          <option>IMPIEGATO/A</option><option>IMPRENDITORI</option>
+          <option>INSEGNANTI DI RUOLO</option><option>INSEGNANTI NO RUOLO</option>
+          <option>LAVORAT. A DOMICILIO</option><option>MEDICI OSPEDALIERI</option>
+          <option>MILITARI NON GRADUATI</option><option>MILITARI SOTTUFFICIALI</option><option>MILITARI UFFICIALI</option>
+          <option>OPERAI COMUNI GUARDIE BIDELLI PORTIRI CAMIONISTI</option>
+          <option>OPERAI SPECIALIZZATI PARAMEDICI CUOCO COMMESSA</option>
+          <option>PENSIONATI</option><option>POLITICI</option><option>QUADRI</option>
+          <option>REDDITIERI</option><option>RELIGIOSI</option><option>SOCIO SOCIETA'</option>
+          <option>TEMPO DETERMINATO FORMAZIONE LAVORO APPRENDISTI</option>
+          <option>VIGILI DEL FUOCO VIGILI URBANI</option>
+        </select></div>
+      </div>
+      <div class="field"><label>Fascia di Reddito</label>
+        <div class="select-wrap"><select id="reddito">
+          <option value="">Seleziona fascia</option>
+          <option value="lt15">&lt;15K</option>
+          <option value="15_28">15K – 28K</option>
+          <option value="28_55">28K – 55K</option>
+          <option value="55_75">55K – 75K</option>
+          <option value="gt75">&gt;75K</option>
+        </select></div>
+      </div>
+
+      <!-- PATRIMONIO -->
+      <div class="section-label">Patrimonio</div>
+      <div class="field-row">
+        <div class="field"><label>Patrimonio Liquido (€)</label><input type="number" id="pat_liquido" placeholder="es. 25000" min="0"></div>
+        <div class="field"><label>Partecipazioni (€)</label><input type="number" id="pat_partecipazioni" placeholder="es. 0" min="0"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Patrimonio Immobili (€)</label><input type="number" id="pat_immobili" placeholder="es. 150000" min="0"></div>
+        <div class="field"><label>Numero Immobili</label><input type="number" id="num_immobili" placeholder="es. 1" min="0" max="99"></div>
+      </div>
+
+      <!-- PROFILO DI RISCHIO -->
+      <div class="section-label">Profilo di Rischio</div>
+      <div class="field-row">
+        <div class="field"><label>Classe Eventi Negativi</label>
+          <div class="select-wrap"><select id="classe_eventi">
+            <option value="">Seleziona</option>
+            <option value="0">0.0 — Nessuno</option><option value="1">1.0 — Minimo</option>
+            <option value="2">2.0 — Basso</option><option value="3">3.0 — Moderato</option>
+            <option value="4">4.0 — Medio</option><option value="5">5.0 — Alto</option>
+            <option value="6">6.0 — Critico</option>
+          </select></div>
+        </div>
+        <div class="field"><label>Score di Rischio</label><input type="number" id="score_rischio" placeholder="es. 3.5" step="any"></div>
+      </div>
+
+      <button class="btn-analyze" onclick="runModel()">
+        <span class="btn-content" id="btn-content"><span>Analizza Cliente</span><span class="btn-icon">→</span></span>
+      </button>
+      <button class="btn-clear" onclick="clearAll()">Cancella tutto</button>
+    </div>
+  </div>
+
+  <!-- ======= RIGHT PANEL ======= -->
+  <div class="panel-right">
+    <div class="output-header">
+      <h2>Prodotti <span>Raccomandati</span></h2>
+      <p>Probabilità di adozione stimate dal modello, ordinate per rilevanza</p>
+    </div>
+    <div id="output-content">
+      <div class="empty-state">
+        <div class="empty-icon">◎</div>
+        <h3>Nessun profilo analizzato</h3>
+        <p>Seleziona un cliente o compila il form manualmente, poi premi "Analizza Cliente".</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ——— Preset clients ———
+  const PRESETS = {
+    '342974': { eta:56,  genere:'M', areaNascita:'Sud',    areaResidenza:'Centro', patLiquido:33970,   patPart:0, patImmobili:150190,  numImmobili:2,  professione:'MILITARI SOTTUFFICIALI',          statoCivile:'',                       classeEventi:'0', scoreRischio:-3300607888, reddito:'28_55' },
+    '263993': { eta:65,  genere:'F', areaNascita:'Centro', areaResidenza:'Centro', patLiquido:56970,   patPart:0, patImmobili:196230,  numImmobili:8,  professione:'CASALINGHE',                      statoCivile:'',                       classeEventi:'0', scoreRischio:-3620887396, reddito:'lt15'  },
+    '112266': { eta:83,  genere:'F', areaNascita:'Nord',   areaResidenza:'Nord',   patLiquido:252080,  patPart:0, patImmobili:450750,  numImmobili:10, professione:'PENSIONATI',                      statoCivile:'',                       classeEventi:'0', scoreRischio:-3929089457, reddito:'lt15'  },
+    '36920':  { eta:60,  genere:'M', areaNascita:'Nord',   areaResidenza:'Nord',   patLiquido:844070,  patPart:0, patImmobili:1327540, numImmobili:7,  professione:'ARTIGIANO (BARBIERE, SARTO …)',   statoCivile:'',                       classeEventi:'0', scoreRischio:-3228566448, reddito:'15_28' },
+    '144881': { eta:52,  genere:'F', areaNascita:'Centro', areaResidenza:'Centro', patLiquido:20240,   patPart:0,       patImmobili:106720,  numImmobili:2,  professione:'IMPIEGATO/A',   statoCivile:'Coniugato comunione beni', classeEventi:'0', scoreRischio:-3318107399, reddito:''      },
+    '241974': { eta:66,  genere:'M', areaNascita:'Nord',   areaResidenza:'Nord',   patLiquido:43990,   patPart:0,       patImmobili:174260,  numImmobili:2,  professione:'PENSIONATI',    statoCivile:'',                         classeEventi:'0', scoreRischio:-3500478365, reddito:'28_55' },
+    '522556': { eta:89,  genere:'F', areaNascita:'Centro', areaResidenza:'Centro', patLiquido:4148110, patPart:2552050, patImmobili:3722420, numImmobili:62, professione:'IMPRENDITORI',  statoCivile:'',                         classeEventi:'0', scoreRischio:-3549025591, reddito:'gt75'  },
+  };
+
+  let genereVal = '';
+
+  function selectRadio(el) {
+    document.querySelectorAll(`[data-field="${el.dataset.field}"]`).forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    genereVal = el.dataset.val;
+  }
+
+  function setRadio(val) {
+    document.querySelectorAll('[data-field="genere"]').forEach(b => {
+      b.classList.toggle('active', b.dataset.val === val);
+    });
+    genereVal = val;
+  }
+
+  function setSelect(id, val) {
+    const el = document.getElementById(id);
+    for (let i = 0; i < el.options.length; i++) {
+      if (el.options[i].value === val || el.options[i].text === val) {
+        el.selectedIndex = i; return;
+      }
+    }
+    el.selectedIndex = 0;
+  }
+
+  function clearAll() {
+    // reset selects
+    ['id_cliente_select','area_nascita','area_residenza','stato_civile',
+     'professione','reddito','classe_eventi'].forEach(id => {
+      document.getElementById(id).selectedIndex = 0;
+    });
+    // reset number inputs
+    ['eta','pat_liquido','pat_partecipazioni','pat_immobili','num_immobili','score_rischio'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    // reset radio buttons
+    document.querySelectorAll('[data-field="genere"]').forEach(b => b.classList.remove('active'));
+    genereVal = '';
+    // reset output panel
+    document.getElementById('output-content').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">◎</div>
+        <h3>Nessun profilo analizzato</h3>
+        <p>Seleziona un cliente o compila il form manualmente, poi premi "Analizza Cliente".</p>
+      </div>`;
+    // reset button label
+    const bc = document.getElementById('btn-content');
+    bc.innerHTML = '<span>Analizza Cliente</span><span class="btn-icon">→</span>';
+    document.querySelector('.btn-analyze').classList.remove('loading');
+  }
+
+  function loadPreset(id) {
+    if (!id || !PRESETS[id]) return;
+    const p = PRESETS[id];
+    document.getElementById('eta').value              = p.eta;
+    document.getElementById('pat_liquido').value      = p.patLiquido;
+    document.getElementById('pat_partecipazioni').value = p.patPart;
+    document.getElementById('pat_immobili').value     = p.patImmobili;
+    document.getElementById('num_immobili').value     = p.numImmobili;
+    document.getElementById('score_rischio').value    = p.scoreRischio;
+    setSelect('area_nascita',   p.areaNascita);
+    setSelect('area_residenza', p.areaResidenza);
+    setSelect('professione',    p.professione);
+    setSelect('stato_civile',   p.statoCivile);
+    setSelect('classe_eventi',  p.classeEventi);
+    setSelect('reddito',        p.reddito);
+    setRadio(p.genere);
+  }
+
+  // ——— Helpers (solo per rendering) ———
+  function up(s) { return String(s || '').trim().toUpperCase(); }
+
+  // ——— Product definitions (descriptions from YourMoney product cards) ———
+  const PRODUCTS_DEF = {
+    cc:  { name:'Conto Corrente',  desc:'La soluzione completa per gestire le finanze quotidiane con semplicità e trasparenza.',                                  icon:'◈', iconClass:'icon-cc'  },
+    cd:  { name:'Conto Deposito',  desc:'Fai crescere i tuoi risparmi in sicurezza con rendimenti competitivi e la garanzia del Fondo Interbancario (FITD).',    icon:'◇', iconClass:'icon-cd'  },
+    tit: { name:'Titoli',          desc:'Accesso ai mercati azionari, obbligazionari e fondi comuni di investimento.',                                             icon:'◉', iconClass:'icon-tit' },
+    ass: { name:'Assicurazioni',   desc:'Proteggi il tuo patrimonio e la tua famiglia da imprevisti con soluzioni di copertura modulari e personalizzate.',       icon:'◆', iconClass:'icon-ass' },
+  };
+
+  // ——— Read genere directly from DOM ———
+  function readGenere() {
+    const active = document.querySelector('[data-field="genere"].active');
+    return active ? active.dataset.val : '';
+  }
+
+  // ——— RUN MODEL — chiama il server Python ———
+  function runModel() {
+    const btn = document.querySelector('.btn-analyze');
+    const bc  = document.getElementById('btn-content');
+    btn.classList.add('loading');
+    bc.innerHTML = '<div class="spinner"></div><span>Elaborazione in corso...</span>';
+
+    // Tutti i valori vengono letti qui, freschi dal DOM
+    const rv  = document.getElementById('reddito').value;
+    const sel = document.getElementById('id_cliente_select').value;
+
+    const payload = {
+      idCliente:         sel || '—',
+      eta:               parseFloat(document.getElementById('eta').value) || 0,
+      genere:            readGenere(),
+      areaNascita:       document.getElementById('area_nascita').value,
+      areaResidenza:     document.getElementById('area_residenza').value,
+      patLiquido:        parseFloat(document.getElementById('pat_liquido').value) || 0,
+      patPartecipazioni: parseFloat(document.getElementById('pat_partecipazioni').value) || 0,
+      patImmobili:       parseFloat(document.getElementById('pat_immobili').value) || 0,
+      numImmobili:       parseInt(document.getElementById('num_immobili').value) || 0,
+      professione:       document.getElementById('professione').value,
+      statoCivile:       document.getElementById('stato_civile').value,
+      classeEventi:      document.getElementById('classe_eventi').value,
+      scoreRischio:      parseFloat(document.getElementById('score_rischio').value) || 0,
+      redditoVal:        rv,
+    };
+
+    fetch('http://localhost:5000/predict', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(payload),
+    })
+    .then(r => r.json())
+    .then(res => {
+      // Ricostruisce il display anche con i dati locali che servono al rendering
+      const d = {
+        ...payload,
+        reddito_dichiarato: rv !== '',
+        reddito_28k_55k:    rv === '28_55',
+        reddito_15k_28k:    rv === '15_28',
+        reddito_meno_15k:   rv === 'lt15',
+      };
+      const results = [
+        { ...PRODUCTS_DEF.cc,  r: res.cc  },
+        { ...PRODUCTS_DEF.cd,  r: res.cd  },
+        { ...PRODUCTS_DEF.tit, r: res.tit },
+        { ...PRODUCTS_DEF.ass, r: res.ass },
+      ].sort((a,b) => b.r.prob - a.r.prob);
+
+      renderOutput(d, results);
+      btn.classList.remove('loading');
+      bc.innerHTML = '<span>Ricalcola</span><span class="btn-icon">↻</span>';
+    })
+    .catch(err => {
+      btn.classList.remove('loading');
+      bc.innerHTML = '<span>Analizza Cliente</span><span class="btn-icon">→</span>';
+      document.getElementById('output-content').innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">⚠</div>
+          <h3>Server non raggiungibile</h3>
+          <p>Avvia il server Python con:<br><code>python server.py</code></p>
+        </div>`;
+      console.error('Errore fetch:', err);
+    });
+  }
+
+
+  function fmtCurr(v) { return new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v); }
+  function redditoLabel(v) { return {lt15:'<15K','15_28':'15K–28K','28_55':'28K–55K','55_75':'55K–75K',gt75:'>75K'}[v]||'—'; }
+
+  function renderOutput(d, products) {
+    const container = document.getElementById('output-content');
+    container.style.opacity = '0';
+    setTimeout(() => {
+      const patriTot = d.patLiquido + d.patPartecipazioni + d.patImmobili;
+      container.innerHTML = `
+        <div class="customer-summary">
+          <div class="summary-card"><div class="lbl">Cliente</div><div class="val">${d.idCliente}</div></div>
+          <div class="summary-card"><div class="lbl">Età</div><div class="val">${d.eta} anni</div></div>
+          <div class="summary-card"><div class="lbl">Reddito</div><div class="val">${redditoLabel(d.redditoVal)}</div></div>
+          <div class="summary-card"><div class="lbl">Patrimonio tot.</div><div class="val">${patriTot > 0 ? fmtCurr(patriTot) : '—'}</div></div>
+        </div>
+        <div class="products-section-title">Raccomandazioni ordinate per probabilità di adozione</div>
+        <div class="products-list">${products.map((p,i) => renderCard(p,i+1)).join('')}</div>
+      `;
+      container.style.transition = 'opacity 0.4s ease';
+      container.style.opacity = '1';
+      setTimeout(() => { document.querySelectorAll('.progress-fill').forEach(el => { el.style.width = el.dataset.w; }); }, 100);
+    }, 50);
+  }
+
+  function renderCard(p, rank) {
+    const prob  = p.r.prob;
+    const cl    = p.r.cluster;
+    const delay = (rank-1) * 0.08;
+    const color = prob>=70?'#00d4ff': prob>=50?'#22d3a0': prob>=30?'#f0b429':'#ff5c7a';
+    const gradF = prob>=70?'#00a8cc': prob>=50?'#0d8f6e': prob>=30?'#a07010':'#a02040';
+    const pillCls = rank===1 ? 'cluster-pill top' : 'cluster-pill';
+    return `
+      <div class="product-card rank-${rank}" style="animation-delay:${delay}s">
+        <div class="product-card-inner">
+          <div class="rank-badge">#${rank}</div>
+          <div class="product-icon ${p.iconClass}">${p.icon}</div>
+          <div class="product-main">
+            <div class="product-name">${p.name}</div>
+            <div class="product-meta">
+              <span class="product-desc">${p.desc}</span>
+              <span class="${pillCls}">Cluster ${cl}</span>
+            </div>
+          </div>
+          <div class="product-probability">
+            <div class="prob-value" style="color:${color}">${prob.toFixed(1)}%</div>
+            <div class="prob-label">Probabilità</div>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" data-w="${prob.toFixed(1)}%" style="background:linear-gradient(90deg,${gradF},${color})"></div>
+        </div>
+      </div>`;
+  }
+</script>
+</body>
+</html>

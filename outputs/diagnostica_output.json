@@ -1,0 +1,1195 @@
+{
+  "generato_il": "2026-04-10T12:08:04.901495",
+  "sezioni": {
+    "1_analisi_id": {
+      "input": {
+        "n_totale": 273601,
+        "n_unici": 273601,
+        "n_duplicati": 0,
+        "lunghezze_id": {
+          "7": 273601
+        },
+        "con_zero_iniziale": 273601,
+        "pct_con_zero": 100.0,
+        "esempi_con_zero": [
+          "0008741",
+          "0036920",
+          "0047695",
+          "0048286",
+          "0053970"
+        ],
+        "esempi_senza_zero": []
+      },
+      "utilizzo": {
+        "n_totale": 603620,
+        "n_unici": 603620,
+        "n_duplicati": 0,
+        "lunghezze_id": {
+          "7": 603620
+        },
+        "con_zero_iniziale": 603620,
+        "pct_con_zero": 100.0,
+        "esempi_con_zero": [
+          "0233538",
+          "0412432",
+          "0527457",
+          "0553658",
+          "0591980"
+        ],
+        "esempi_senza_zero": []
+      },
+      "behaviour": {
+        "n_totale": 296285,
+        "n_unici": 296285,
+        "n_duplicati": 0,
+        "lunghezze_id": {
+          "7": 296285
+        },
+        "con_zero_iniziale": 296285,
+        "pct_con_zero": 100.0,
+        "esempi_con_zero": [
+          "0000090",
+          "0000161",
+          "0000164",
+          "0000167",
+          "0000174"
+        ],
+        "esempi_senza_zero": []
+      },
+      "titoli": {
+        "n_totale": 200000,
+        "n_unici": 12220,
+        "n_duplicati": 187780,
+        "lunghezze_id": {
+          "7": 200000
+        },
+        "con_zero_iniziale": 200000,
+        "pct_con_zero": 100.0,
+        "esempi_con_zero": [
+          "0426950",
+          "0038540",
+          "0038540",
+          "0571632",
+          "0207911"
+        ],
+        "esempi_senza_zero": []
+      },
+      "overlap_raw": {
+        "input_x_utilizzo": 273601,
+        "input_x_behaviour": 212295,
+        "input_x_utilizzo_x_beh": 212295,
+        "input_x_titoli": 9971
+      },
+      "overlap_stripped": {
+        "input_x_utilizzo": 273601,
+        "input_x_behaviour": 212295,
+        "input_x_utilizzo_x_beh": 212295,
+        "input_x_titoli": 9971
+      },
+      "lunghezze_comuni": {
+        "input": {
+          "7": 273601
+        },
+        "utilizzo": {
+          "7": 603620
+        },
+        "behaviour": {
+          "7": 296285
+        },
+        "titoli": {
+          "7": 200000
+        }
+      }
+    },
+    "2_df_input": {
+      "shape": [
+        273601,
+        15
+      ],
+      "colonne": [
+        "Id Cliente",
+        "Eta",
+        "Genere",
+        "Area Nascita",
+        "Area Residenza",
+        "Patrimonio Liquido",
+        "Patrimonio Partecipazioni",
+        "Patrimonio Immobili",
+        "Num Immobili",
+        "Classe Eventi Negativi",
+        "Score rischio",
+        "Score Cella censuaria",
+        "Professione",
+        "Mesi Rapporto",
+        "Stato Civile"
+      ],
+      "numeriche": {
+        "Eta": {
+          "n_validi": 273563,
+          "n_missing": 38,
+          "pct_missing": 0.01,
+          "min": 17.0,
+          "max": 126.0,
+          "mean": 59.0105,
+          "std": 15.9327,
+          "percentili": {
+            "0.01": 25.0,
+            "0.05": 33.0,
+            "0.1": 38.0,
+            "0.25": 48.0,
+            "0.5": 59.0,
+            "0.75": 70.0,
+            "0.9": 81.0,
+            "0.95": 86.0,
+            "0.99": 93.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 0,
+          "outlier_iqr15": 105,
+          "outlier_iqr30": 0,
+          "pct_outlier15": 0.04,
+          "pct_outlier30": 0.0
+        },
+        "Patrimonio Liquido": {
+          "n_validi": 273601,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0.0,
+          "max": 292403140.0,
+          "mean": 249855.6767,
+          "std": 1790292.8611,
+          "percentili": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.1": 0.0,
+            "0.25": 14030.0,
+            "0.5": 41890.0,
+            "0.75": 167850.0,
+            "0.9": 445360.0,
+            "0.95": 808290.0,
+            "0.99": 2971150.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 37158,
+          "outlier_iqr15": 31027,
+          "outlier_iqr30": 18357,
+          "pct_outlier15": 11.34,
+          "pct_outlier30": 6.71
+        },
+        "Patrimonio Partecipazioni": {
+          "n_validi": 273601,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0.0,
+          "max": 437697770.0,
+          "mean": 174891.8146,
+          "std": 2574549.1853,
+          "percentili": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.1": 0.0,
+            "0.25": 0.0,
+            "0.5": 0.0,
+            "0.75": 0.0,
+            "0.9": 45140.0,
+            "0.95": 343690.0,
+            "0.99": 3185660.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 236773,
+          "outlier_iqr15": 36828,
+          "outlier_iqr30": 36828,
+          "pct_outlier15": 13.46,
+          "pct_outlier30": 13.46
+        },
+        "Patrimonio Immobili": {
+          "n_validi": 273601,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0.0,
+          "max": 31031220.0,
+          "mean": 266458.8719,
+          "std": 481511.3762,
+          "percentili": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.1": 0.0,
+            "0.25": 63320.0,
+            "0.5": 157770.0,
+            "0.75": 302670.0,
+            "0.9": 571910.0,
+            "0.95": 864790.0,
+            "0.99": 2042790.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 44827,
+          "outlier_iqr15": 21630,
+          "outlier_iqr30": 10226,
+          "pct_outlier15": 7.91,
+          "pct_outlier30": 3.74
+        },
+        "Num Immobili": {
+          "n_validi": 273601,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0,
+          "max": 375,
+          "mean": 3.7482,
+          "std": 5.8661,
+          "percentili": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.1": 0.0,
+            "0.25": 1.0,
+            "0.5": 2.0,
+            "0.75": 5.0,
+            "0.9": 8.0,
+            "0.95": 11.0,
+            "0.99": 23.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 36728,
+          "outlier_iqr15": 12539,
+          "outlier_iqr30": 4943,
+          "pct_outlier15": 4.58,
+          "pct_outlier30": 1.81
+        },
+        "Classe Eventi Negativi": {
+          "n_validi": 273601,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0.0,
+          "max": 6.0,
+          "mean": 0.0756,
+          "std": 0.4848,
+          "percentili": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.1": 0.0,
+            "0.25": 0.0,
+            "0.5": 0.0,
+            "0.75": 0.0,
+            "0.9": 0.0,
+            "0.95": 0.0,
+            "0.99": 3.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 265653,
+          "outlier_iqr15": 7948,
+          "outlier_iqr30": 7948,
+          "pct_outlier15": 2.9,
+          "pct_outlier30": 2.9
+        },
+        "Mesi Rapporto": {
+          "n_validi": 273587,
+          "n_missing": 14,
+          "pct_missing": 0.01,
+          "min": 0.0,
+          "max": 671.0,
+          "mean": 191.9119,
+          "std": 143.0408,
+          "percentili": {
+            "0.01": 3.0,
+            "0.05": 14.0,
+            "0.1": 29.0,
+            "0.25": 72.0,
+            "0.5": 174.0,
+            "0.75": 278.0,
+            "0.9": 402.0,
+            "0.95": 465.0,
+            "0.99": 599.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 615,
+          "outlier_iqr15": 3371,
+          "outlier_iqr30": 0,
+          "pct_outlier15": 1.23,
+          "pct_outlier30": 0.0
+        }
+      },
+      "categoriche": {
+        "Genere": {
+          "n_validi": 273601,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "n_unici": 2,
+          "top_valori": {
+            "M": 145457,
+            "F": 128144
+          }
+        },
+        "Area Nascita": {
+          "n_validi": 257671,
+          "n_missing": 15930,
+          "pct_missing": 5.82,
+          "n_unici": 3,
+          "top_valori": {
+            "Nord": 131790,
+            "Centro": 85768,
+            "Sud": 40113
+          }
+        },
+        "Area Residenza": {
+          "n_validi": 264887,
+          "n_missing": 8714,
+          "pct_missing": 3.18,
+          "n_unici": 3,
+          "top_valori": {
+            "Nord": 143340,
+            "Centro": 91725,
+            "Sud": 29822
+          }
+        },
+        "Score rischio": {
+          "n_validi": 273601,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "n_unici": 231873,
+          "top_valori": {
+            "-3.706499233": 1115,
+            "-3.80259033": 868,
+            "-3.863713071": 658,
+            "-3.335933469": 534,
+            "-3.53692444": 525,
+            "-3.684772401": 334,
+            "-3.361444454": 334,
+            "-3.190314823": 323,
+            "-3.121961971": 300,
+            "-2.765460423": 289,
+            "-3.780863498": 260,
+            "-3.457535551": 235,
+            "-3.102925591": 227,
+            "-3.84198624": 214,
+            "-3.518658293": 184
+          }
+        },
+        "Score Cella censuaria": {
+          "n_validi": 250441,
+          "n_missing": 23160,
+          "pct_missing": 8.46,
+          "n_unici": 64671,
+          "top_valori": {
+            "-3.2": 1817,
+            "-2.783762344": 177,
+            "-2.74499812": 163,
+            "-2.567735634": 162,
+            "-2.493187002": 160,
+            "-2.659319698": 159,
+            "-2.472262493": 146,
+            "-2.898640364": 141,
+            "-2.575936583": 134,
+            "-2.972424415": 132,
+            "-2.643162934": 128,
+            "-2.785157818": 127,
+            "-2.785791407": 121,
+            "-2.535654615": 118,
+            "-2.919263489": 117
+          }
+        },
+        "Professione": {
+          "n_validi": 270394,
+          "n_missing": 3207,
+          "pct_missing": 1.17,
+          "n_unici": 38,
+          "top_valori": {
+            "IMPIEGATO/A": 61299,
+            "PENSIONATI": 60846,
+            "IMPRENDITORI": 19069,
+            "OPERAI COMUNI GUARDIE BIDELLI PORTIRI CAMIONISTI": 16119,
+            "CASALINGHE": 15077,
+            "OPERAI SPECIALIZZATI PARAMEDICI CUOCO COMMESSA": 14825,
+            "DISOCCUP. STUDENTI MILIT. DI LEVA LAVORISALTUARI": 13076,
+            "SOCIO SOCIETA'": 11143,
+            "ALTRO LAV. IN PROPRIO": 9566,
+            "AVVOCATI NOTAI MEDICI INGEGNERI ARCHITETTI": 9441,
+            "COMMERCIANTE PUBBLICO ESERCENTE": 7245,
+            "INSEGNANTI DI RUOLO": 4971,
+            "ARTIGIANO (BARBIERE, SARTO …)": 4178,
+            "DIRIGENTI FUNZIONARI SUPERIORI": 3702,
+            "COMMERCIALISTI": 2787
+          }
+        },
+        "Stato Civile": {
+          "n_validi": 90634,
+          "n_missing": 182967,
+          "pct_missing": 66.87,
+          "n_unici": 10,
+          "top_valori": {
+            "Coniugato_a": 33560,
+            "Non coniugato_a": 26312,
+            "Coniugato comunione beni": 12577,
+            "Coniugato separazione beni": 6582,
+            "defunto/a": 4508,
+            "Vedovo_a": 3033,
+            "Separato_a": 2117,
+            "Divorziato_a": 1766,
+            "irreperibile": 174,
+            "Cessata": 5
+          }
+        }
+      },
+      "valori_impossibili": {
+        "eta_negativa": 0,
+        "eta_sotto_18": 29,
+        "eta_sopra_100": 290,
+        "pat_liquido_neg": 0,
+        "mesi_rapporto_neg": 0
+      }
+    },
+    "3_df_utilizzo": {
+      "shape": [
+        603620,
+        8
+      ],
+      "colonne": [
+        "Id Cliente",
+        "Conto Corrente",
+        "Conto Deposito",
+        "Titoli",
+        "Veicoli",
+        "Rischi Finanziari e Tutela",
+        "Salute e Previdenza",
+        "Assicurazioni"
+      ],
+      "tassi_adozione": {
+        "Conto Corrente": 59.61,
+        "Conto Deposito": 4.25,
+        "Titoli": 17.27,
+        "Veicoli": 1.22,
+        "Rischi Finanziari e Tutela": 9.2,
+        "Salute e Previdenza": 19.91,
+        "Assicurazioni": 24.92
+      },
+      "valori_fuori_range": {
+        "Conto Corrente": 0,
+        "Conto Deposito": 0,
+        "Titoli": 0,
+        "Veicoli": 0,
+        "Rischi Finanziari e Tutela": 0,
+        "Salute e Previdenza": 0,
+        "Assicurazioni": 0
+      },
+      "clienti_zero_prodotti": 191206,
+      "distribuzione_n_prodotti": {
+        "0": 191206,
+        "1": 206185,
+        "2": 84588,
+        "3": 60018,
+        "4": 43088,
+        "5": 15908,
+        "6": 2456,
+        "7": 171
+      }
+    },
+    "4_df_behaviour": {
+      "shape": [
+        296285,
+        18
+      ],
+      "colonne": [
+        "Id Cliente",
+        "Patrimonio",
+        "Reddito",
+        "Num CC",
+        "cointestato",
+        "Num Bancomat",
+        "Num Servizi Telematici",
+        "Saldo CC",
+        "Stipendio Medio Mensile",
+        "Raccolta Totale",
+        "Op Sportello Totali",
+        "Num Bonifici Ricevuti",
+        "Importo Bonifici Ext Ricevuti",
+        "Num Bonifici Eseguiti",
+        "Importo Bonifici Ext Eseguiti",
+        "Spese Totali",
+        "Spese Medie Mensili",
+        "Debito Flag"
+      ],
+      "numeriche": {
+        "Num CC": {
+          "n_validi": 292892,
+          "n_missing": 3393,
+          "pct_missing": 1.15,
+          "min": 1.0,
+          "max": 12.0,
+          "mean": 1.2914,
+          "std": 0.6567,
+          "percentili": {
+            "0.01": 1.0,
+            "0.05": 1.0,
+            "0.1": 1.0,
+            "0.25": 1.0,
+            "0.5": 1.0,
+            "0.75": 1.0,
+            "0.9": 2.0,
+            "0.95": 3.0,
+            "0.99": 4.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 0,
+          "outlier_iqr15": 63490,
+          "outlier_iqr30": 63490,
+          "pct_outlier15": 21.68,
+          "pct_outlier30": 21.68
+        },
+        "Num Bancomat": {
+          "n_validi": 239692,
+          "n_missing": 56593,
+          "pct_missing": 19.1,
+          "min": 1.0,
+          "max": 69.0,
+          "mean": 1.7262,
+          "std": 1.013,
+          "percentili": {
+            "0.01": 1.0,
+            "0.05": 1.0,
+            "0.1": 1.0,
+            "0.25": 1.0,
+            "0.5": 1.0,
+            "0.75": 2.0,
+            "0.9": 3.0,
+            "0.95": 4.0,
+            "0.99": 5.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 0,
+          "outlier_iqr15": 12445,
+          "outlier_iqr30": 1625,
+          "pct_outlier15": 5.19,
+          "pct_outlier30": 0.68
+        },
+        "Num Servizi Telematici": {
+          "n_validi": 244681,
+          "n_missing": 51604,
+          "pct_missing": 17.42,
+          "min": 1.0,
+          "max": 11.0,
+          "mean": 1.6391,
+          "std": 0.642,
+          "percentili": {
+            "0.01": 1.0,
+            "0.05": 1.0,
+            "0.1": 1.0,
+            "0.25": 1.0,
+            "0.5": 2.0,
+            "0.75": 2.0,
+            "0.9": 2.0,
+            "0.95": 3.0,
+            "0.99": 3.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 0,
+          "outlier_iqr15": 2167,
+          "outlier_iqr30": 11,
+          "pct_outlier15": 0.89,
+          "pct_outlier30": 0.0
+        },
+        "Saldo CC": {
+          "n_validi": 292840,
+          "n_missing": 3445,
+          "pct_missing": 1.16,
+          "min": -4425012.0,
+          "max": 13497422.0,
+          "mean": 24586.9869,
+          "std": 93778.8158,
+          "percentili": {
+            "0.01": -3053.0,
+            "0.05": 0.0,
+            "0.1": 33.0,
+            "0.25": 850.0,
+            "0.5": 5071.0,
+            "0.75": 22527.0,
+            "0.9": 60929.40000000014,
+            "0.95": 101547.0,
+            "0.99": 270051.97999999975
+          },
+          "n_negativi": 13179,
+          "pct_negativi": 4.5,
+          "n_zero": 5436,
+          "outlier_iqr15": 33171,
+          "outlier_iqr30": 18465,
+          "pct_outlier15": 11.33,
+          "pct_outlier30": 6.31
+        },
+        "Raccolta Totale": {
+          "n_validi": 213378,
+          "n_missing": 82907,
+          "pct_missing": 27.98,
+          "min": -43596.0,
+          "max": 37004408.0,
+          "mean": 64730.1341,
+          "std": 347309.458,
+          "percentili": {
+            "0.01": 0.0,
+            "0.05": 15.0,
+            "0.1": 102.0,
+            "0.25": 765.0,
+            "0.5": 6535.5,
+            "0.75": 38459.0,
+            "0.9": 127241.60000000003,
+            "0.95": 254727.44999999987,
+            "0.99": 896716.2800000014
+          },
+          "n_negativi": 56,
+          "pct_negativi": 0.03,
+          "n_zero": 6385,
+          "outlier_iqr15": 27869,
+          "outlier_iqr30": 18260,
+          "pct_outlier15": 13.06,
+          "pct_outlier30": 8.56
+        },
+        "Op Sportello Totali": {
+          "n_validi": 296285,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0,
+          "max": 1443,
+          "mean": 8.3962,
+          "std": 17.0597,
+          "percentili": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.1": 0.0,
+            "0.25": 0.0,
+            "0.5": 3.0,
+            "0.75": 10.0,
+            "0.9": 21.0,
+            "0.95": 32.0,
+            "0.99": 71.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 82747,
+          "outlier_iqr15": 22496,
+          "outlier_iqr30": 9819,
+          "pct_outlier15": 7.59,
+          "pct_outlier30": 3.31
+        },
+        "Num Bonifici Ricevuti": {
+          "n_validi": 296285,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 2,
+          "max": 29484,
+          "mean": 101.2929,
+          "std": 271.6555,
+          "percentili": {
+            "0.01": 2.0,
+            "0.05": 5.0,
+            "0.1": 8.0,
+            "0.25": 14.0,
+            "0.5": 46.0,
+            "0.75": 112.0,
+            "0.9": 220.0,
+            "0.95": 330.0,
+            "0.99": 825.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 0,
+          "outlier_iqr15": 22619,
+          "outlier_iqr30": 10171,
+          "pct_outlier15": 7.63,
+          "pct_outlier30": 3.43
+        },
+        "Importo Bonifici Ext Ricevuti": {
+          "n_validi": 236528,
+          "n_missing": 59757,
+          "pct_missing": 20.17,
+          "min": 0.0,
+          "max": 470600670.0,
+          "mean": 194900.2223,
+          "std": 1662009.1891,
+          "percentili": {
+            "0.01": 90.0,
+            "0.05": 819.3500000000004,
+            "0.1": 2628.0,
+            "0.25": 14778.0,
+            "0.5": 58049.5,
+            "0.75": 154478.0,
+            "0.9": 344531.6000000004,
+            "0.95": 600000.0,
+            "0.99": 2000616.080000003
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 101,
+          "outlier_iqr15": 22064,
+          "outlier_iqr30": 12518,
+          "pct_outlier15": 9.33,
+          "pct_outlier30": 5.29
+        },
+        "Num Bonifici Eseguiti": {
+          "n_validi": 296285,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 2,
+          "max": 16779,
+          "mean": 65.5577,
+          "std": 171.4957,
+          "percentili": {
+            "0.01": 2.0,
+            "0.05": 4.0,
+            "0.1": 6.0,
+            "0.25": 10.0,
+            "0.5": 21.0,
+            "0.75": 64.0,
+            "0.9": 151.0,
+            "0.95": 244.0,
+            "0.99": 629.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 0,
+          "outlier_iqr15": 30903,
+          "outlier_iqr30": 16656,
+          "pct_outlier15": 10.43,
+          "pct_outlier30": 5.62
+        },
+        "Importo Bonifici Ext Eseguiti": {
+          "n_validi": 296285,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0.0,
+          "max": 616905930.0,
+          "mean": 77835.8658,
+          "std": 1483725.7064,
+          "percentili": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.1": 0.0,
+            "0.25": 0.0,
+            "0.5": 5628.0,
+            "0.75": 33994.0,
+            "0.9": 117544.80000000045,
+            "0.95": 250010.0,
+            "0.99": 1084333.5199999923
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 90384,
+          "outlier_iqr15": 38825,
+          "outlier_iqr30": 26049,
+          "pct_outlier15": 13.1,
+          "pct_outlier30": 8.79
+        },
+        "Spese Totali": {
+          "n_validi": 295093,
+          "n_missing": 1192,
+          "pct_missing": 0.4,
+          "min": -289867662.0,
+          "max": 0.0,
+          "mean": -71825.1056,
+          "std": 750511.9772,
+          "percentili": {
+            "0.01": -726071.6,
+            "0.05": -225069.0,
+            "0.1": -125596.0,
+            "0.25": -54199.0,
+            "0.5": -26575.0,
+            "0.75": -11892.0,
+            "0.9": -2193.0,
+            "0.95": -332.0,
+            "0.99": -26.0
+          },
+          "n_negativi": 294967,
+          "pct_negativi": 99.96,
+          "n_zero": 126,
+          "outlier_iqr15": 31777,
+          "outlier_iqr30": 19329,
+          "pct_outlier15": 10.77,
+          "pct_outlier30": 6.55
+        },
+        "Spese Medie Mensili": {
+          "n_validi": 295093,
+          "n_missing": 1192,
+          "pct_missing": 0.4,
+          "min": -24155639.0,
+          "max": 0.0,
+          "mean": -6580.4514,
+          "std": 63437.0457,
+          "percentili": {
+            "0.01": -73722.24,
+            "0.05": -21059.4,
+            "0.1": -11192.8,
+            "0.25": -4657.0,
+            "0.5": -2271.0,
+            "0.75": -1058.0,
+            "0.9": -233.0,
+            "0.95": -43.0,
+            "0.99": -5.0
+          },
+          "n_negativi": 294912,
+          "pct_negativi": 99.94,
+          "n_zero": 181,
+          "outlier_iqr15": 33070,
+          "outlier_iqr30": 20958,
+          "pct_outlier15": 11.21,
+          "pct_outlier30": 7.1
+        },
+        "Stipendio Medio Mensile": {
+          "n_validi": 74422,
+          "n_missing": 221863,
+          "pct_missing": 74.88,
+          "min": 0.44,
+          "max": 545000.0,
+          "mean": 2036.9302,
+          "std": 4759.2668,
+          "percentili": {
+            "0.01": 94.62360000000001,
+            "0.05": 353.962,
+            "0.1": 625.876,
+            "0.25": 1154.8575,
+            "0.5": 1669.5,
+            "0.75": 2206.24,
+            "0.9": 3087.7350000000015,
+            "0.95": 4200.0,
+            "0.99": 9371.549899999964
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 0,
+          "outlier_iqr15": 4640,
+          "outlier_iqr30": 2227,
+          "pct_outlier15": 6.23,
+          "pct_outlier30": 2.99
+        }
+      },
+      "categoriche": {
+        "Patrimonio": {
+          "n_validi": 160921,
+          "n_missing": 135364,
+          "pct_missing": 45.69,
+          "n_unici": 6,
+          "top_valori": {
+            "<25K": 48878,
+            "100K-250K": 38175,
+            "50K-100K": 21926,
+            "250K-500K": 18678,
+            "25K-50K": 17415,
+            ">500K": 15849
+          }
+        },
+        "Reddito": {
+          "n_validi": 162301,
+          "n_missing": 133984,
+          "pct_missing": 45.22,
+          "n_unici": 5,
+          "top_valori": {
+            "15K-28K": 63186,
+            "<15K": 53092,
+            "28K-55K": 31762,
+            "55K-75K": 7133,
+            ">75K": 7128
+          }
+        }
+      },
+      "binari": {
+        "cointestato": {
+          "n_zero": 121780,
+          "n_uno": 174505,
+          "n_altro": 0,
+          "n_null": 0
+        }
+      },
+      "valori_impossibili": {
+        "Num CC": 0,
+        "Num Bancomat": 0,
+        "Spese Totali": 294967,
+        "Spese Medie Mensili": 294912
+      }
+    },
+    "5_df_titoli": {
+      "shape_campione": [
+        200000,
+        12
+      ],
+      "nota": "statistiche su campione 200k righe",
+      "colonne": [
+        "Id Cliente",
+        "Data Operazione",
+        "Segno",
+        "Categoria",
+        "Tipo Titolo",
+        "Divisa",
+        "Esperienza Finanziaria",
+        "Quantita",
+        "Controvalore Lordo",
+        "Prezzo Unitario",
+        "Spese Effettive",
+        "Commissioni Effettive"
+      ],
+      "numeriche": {
+        "Quantita": {
+          "n_validi": 200000,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 1.0,
+          "max": 1000000000.0,
+          "mean": 14176.708,
+          "std": 2250552.6148,
+          "percentili": {
+            "0.01": 1.0,
+            "0.05": 3.0,
+            "0.1": 6.0,
+            "0.25": 37.0,
+            "0.5": 260.0,
+            "0.75": 1275.0,
+            "0.9": 10000.0,
+            "0.95": 24000.0,
+            "0.99": 120000.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 0,
+          "outlier_iqr15": 32260,
+          "outlier_iqr30": 27770,
+          "pct_outlier15": 16.13,
+          "pct_outlier30": 13.88
+        },
+        "Controvalore Lordo": {
+          "n_validi": 200000,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0.01,
+          "max": 8952480.0,
+          "mean": 12213.3497,
+          "std": 76736.9131,
+          "percentili": {
+            "0.01": 23.8,
+            "0.05": 131.4495,
+            "0.1": 298.6,
+            "0.25": 996.5825,
+            "0.5": 3007.59,
+            "0.75": 7823.1,
+            "0.9": 20036.460000000006,
+            "0.95": 39715.54449999995,
+            "0.99": 151169.95850000015
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 0,
+          "outlier_iqr15": 22582,
+          "outlier_iqr30": 14234,
+          "pct_outlier15": 11.29,
+          "pct_outlier30": 7.12
+        },
+        "Prezzo Unitario": {
+          "n_validi": 200000,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0.0001,
+          "max": 18930.0,
+          "mean": 80.4534,
+          "std": 330.044,
+          "percentili": {
+            "0.01": 0.13,
+            "0.05": 0.875,
+            "0.1": 1.928,
+            "0.25": 5.31,
+            "0.5": 17.5573,
+            "0.75": 91.62,
+            "0.9": 154.72300000000018,
+            "0.95": 265.11099999999976,
+            "0.99": 968.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 0,
+          "outlier_iqr15": 13531,
+          "outlier_iqr30": 7666,
+          "pct_outlier15": 6.77,
+          "pct_outlier30": 3.83
+        },
+        "Spese Effettive": {
+          "n_validi": 200000,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0.0,
+          "max": 1974.2,
+          "mean": 1.5526,
+          "std": 5.6544,
+          "percentili": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.1": 0.0,
+            "0.25": 0.0,
+            "0.5": 0.0,
+            "0.75": 2.5,
+            "0.9": 7.5,
+            "0.95": 7.5,
+            "0.99": 9.5
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 128799,
+          "outlier_iqr15": 20335,
+          "outlier_iqr30": 992,
+          "pct_outlier15": 10.17,
+          "pct_outlier30": 0.5
+        },
+        "Commissioni Effettive": {
+          "n_validi": 200000,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "min": 0.0,
+          "max": 10000.0,
+          "mean": 16.8972,
+          "std": 64.5196,
+          "percentili": {
+            "0.01": 0.0,
+            "0.05": 0.0,
+            "0.1": 0.04,
+            "0.25": 1.21,
+            "0.5": 7.0,
+            "0.75": 14.0,
+            "0.9": 34.0,
+            "0.95": 61.28,
+            "0.99": 180.0
+          },
+          "n_negativi": 0,
+          "pct_negativi": 0.0,
+          "n_zero": 18652,
+          "outlier_iqr15": 20487,
+          "outlier_iqr30": 11959,
+          "pct_outlier15": 10.24,
+          "pct_outlier30": 5.98
+        }
+      },
+      "categoriche": {
+        "Segno": {
+          "n_validi": 200000,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "n_unici": 2,
+          "top_valori": {
+            "Acquisto": 108966,
+            "Vendita": 91034
+          }
+        },
+        "Categoria": {
+          "n_validi": 200000,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "n_unici": 4,
+          "top_valori": {
+            "Gestione Autonoma - Offline": 80645,
+            "Gestione Autonoma - Online": 69691,
+            "Gestione Delegata": 42789,
+            "Garanzie e Collateral": 6875
+          }
+        },
+        "Tipo Titolo": {
+          "n_validi": 200000,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "n_unici": 6,
+          "top_valori": {
+            "Azioni": 178717,
+            "CCT e Obbligazioni Semplici": 10853,
+            "Obbligazioni": 9450,
+            "BOT": 737,
+            "Options": 232,
+            "Fondi Comuni": 11
+          }
+        },
+        "Divisa": {
+          "n_validi": 200000,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "n_unici": 21,
+          "top_valori": {
+            "EUR": 176371,
+            "USD": 18832,
+            "GBP": 1876,
+            "CHF": 1403,
+            "AUD": 364,
+            "CAD": 273,
+            "TRY": 237,
+            "RUB": 141,
+            "NOK": 117,
+            "HKD": 82,
+            "DKK": 72,
+            "ZAR": 72,
+            "MXN": 47,
+            "BRL": 36,
+            "SEK": 25
+          }
+        },
+        "Esperienza Finanziaria": {
+          "n_validi": 200000,
+          "n_missing": 0,
+          "pct_missing": 0.0,
+          "n_unici": 5,
+          "top_valori": {
+            "Alta": 164865,
+            "Medio-alta": 22446,
+            "Media": 11326,
+            "Medio-bassa": 1172,
+            "Bassa": 191
+          }
+        }
+      },
+      "date_operazione": {
+        "min": "2021-02-15 00:00:00",
+        "max": "2025-08-20 00:00:00",
+        "n_null": 0,
+        "distribuzione_anno": {
+          "2021": 95114,
+          "2024": 60081,
+          "2025": 44805
+        }
+      },
+      "valori_impossibili_titoli": {
+        "controvalore_negativo": 0,
+        "controvalore_zero": 0,
+        "commissioni_negative": 0
+      }
+    },
+    "6_cross_validation": {
+      "n_clienti_join_input_utilizzo": 273601,
+      "titoli_flag1_ma_non_in_df_titoli": 66756,
+      "titoli_flag1_totale": 76422,
+      "eta": {
+        "minorenni_nel_dataset": 29,
+        "over100_nel_dataset": 290
+      },
+      "score_rischio_distribuzione": {
+        "n_validi": 273601,
+        "n_missing": 0,
+        "pct_missing": 0.0,
+        "n_unici": 231873,
+        "top_valori": {
+          "-3.706499233": 1115,
+          "-3.80259033": 868,
+          "-3.863713071": 658,
+          "-3.335933469": 534,
+          "-3.53692444": 525,
+          "-3.684772401": 334,
+          "-3.361444454": 334,
+          "-3.190314823": 323,
+          "-3.121961971": 300,
+          "-2.765460423": 289,
+          "-3.780863498": 260,
+          "-3.457535551": 235,
+          "-3.102925591": 227,
+          "-3.84198624": 214,
+          "-3.518658293": 184
+        }
+      },
+      "clienti_tutti_patrimoni_zero": 37158,
+      "pct_tutti_patrimoni_zero": 13.58
+    }
+  }
+}
